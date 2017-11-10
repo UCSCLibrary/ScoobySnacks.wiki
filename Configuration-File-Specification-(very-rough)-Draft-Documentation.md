@@ -1,5 +1,6 @@
+To be clear, when I say "specification" I mean the details of how to structure and format the metadata configuration file(s) that make up our schema. 
 
-As I wrote this code, I create a rough draft specification for it to read. I expect us to change this, perhaps completely, but I figured I would present my thoughts and ideas as a starting point.
+When I sat down to write code to load a metadata schema from memory, I created an ad-hoc configuration file spec to store all of the metadata information I was loading. After some of the conversations we had at Samvera Connect 2017, I updated my specification. I expect us to change this, perhaps completely, but I figured I would present my thoughts and ideas as a starting point.
 
 # Goals / Parameters
 
@@ -12,13 +13,13 @@ It should be clear to someone reading the file generally what is being defined, 
 ## Comprehensive
 Every option pertaining to specific metadata fields should be specified in the configuration files. There should never be a need for application code to mention specific metadata fields.  
 
-### Format: yaml
+# Format: yaml
 
 I propose using yaml files for the metadata specification. This format was designed to be both human readable and machine readable. It is well documented and widely used. 
 
 Because yaml files rely heavily on indentation (with related fields at the same indentation level), they can get very confusing if broken up by a lot of comments. If we use yaml I suggest we keep comments to a minimum, and instead include fields in the specification itself for any necessary explanatory text. This will also make it easier to generate formatted documentation based on the configuration.
 
-### One specification, multiple files
+# One specification, multiple files
 
 This section deals with which files contain the metadata schema. 
 
@@ -35,6 +36,7 @@ Looking ahead, the multi-file framework also gives implementers flexibility in h
 Depending on the size and nature of the schema that is specified, it might make more sense to define metadata properties in one file and authority classes in another, but in other contexts it might be nicer to have everything in one file. It is even possible to define all the indexing options for all the properties in one file, and define all the presentation options for those same properties in another. Locally, institutions could choose the style that makes the most sense, but it would all follow the same specification. They would therefore generate the same documentation and the same behavior in Hyrax.
 
 # The specification itself
+So far, I have recommended putting metadata in multiple yaml-formatted configuration files that are merged together into a single schema. The remainder of this 
 
 There are currently four sections of the specification: properties, work types, classes, and namespaces.
 
