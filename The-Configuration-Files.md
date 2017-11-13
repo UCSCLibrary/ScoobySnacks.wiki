@@ -1,4 +1,3 @@
-To be clear, when I say "specification" I mean the details of how to structure and format the metadata configuration file(s) that make up our schema. 
 
 When I sat down to write code to load a metadata schema from memory, I created an ad-hoc configuration file spec to store all of the metadata information I was loading. After some of the conversations we had at Samvera Connect 2017, I updated my specification. I expect us to change this, perhaps completely, but I figured I would present my thoughts and ideas as a starting point.
 
