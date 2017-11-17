@@ -28,3 +28,59 @@ schema_files:
 The metadata schemas from all the loaded files are merged together. Deciding exactly how this merge should take place is the main source of complexity in this gem.
 
 Many settings may be overridden by other files, but others (such as the predicate associated with a property) cannot ever be changed once defined. Therefore, no files may contradict one another about a given property's predicate or reuse a previously defined predicate without creating an error.
+
+# Properties Section
+
+The properties section contains metadata properties to be used in the system. Each property consists of a unique property name and a set of attributes that define how that property behaves. The overall structure of the property sections looks like:
+
+ ```yaml
+properties:
+
+  first_property_name:
+    predicate: DC:something  
+    other_attribute1: true
+    other_attribute2: false
+
+  second_property_name:
+    predicate: DC:somethingelse  
+    other_attribute1: false
+
+```
+
+
+##Property Attributes
+
+Property attributes behave different behaviors depending on the context in which they are used. Some attributes may be required and others optional, 
+
+* predicate
+Required, unique
+* definition
+Required, unique
+* usage_note
+* usage_warning
+* label
+* range
+* vocabularies (not yet implemented)
+This would hold a list of controlled vocabularies to associate with the property.
+* input
+This can specify which view partial to use for the edit form. 
+* multiple
+(true/false) Whether multiple values are allowed for this property. Defaults to true.
+* facet
+(true/false) Whether this property should be indexed as a facet. Defaults to false.
+* required
+(true/false) Whether this property should be required.
+* primary
+(true/false) Whether this property is displayed on the short list of important properties on the edit form.
+* hidden
+(true/false) Whether this property is completely hidden from all display and indexing. Defaults to false.
+* work_title
+(true/false) Whether this property should be displayed as the primary title of the work. Defaults to false.
+* display_type
+(true/false) Whether this property should be displayed as the type of the work. Defaults to false.
+* display_groups
+This attribute may contain a list of arbitrary groups that this item may belong to for display reasons. Local installations may want to use these to customize views without hard-coding schema information into view files.
+
+## Defaults
+
+A property called "default" or "defaults" may be defined. If the default property defines an attribute that is not defined by another property, that other property will use the default property's attribute instead.
