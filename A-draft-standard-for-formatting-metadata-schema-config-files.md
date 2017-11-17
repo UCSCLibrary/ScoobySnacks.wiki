@@ -81,3 +81,69 @@ This attribute may contain a list of arbitrary groups that this item may belong 
 ## Defaults
 
 A property called "default" or "defaults" may be defined. If the default property defines an attribute that is not defined by another property, that other property will use the default property's attribute instead.
+
+# Work Types section
+
+The work types section specifies which properties are associated with each work type, and allows that work type to override attributes of those properties. In the future, it is possible to have this code dynamically define work types based on this schema; if that ever happens, more work type attributes would need to be specified in this section. 
+
+An example work types section might look like: 
+
+```yaml
+work_types:
+  generic_work:
+    properties:
+      title:
+      description:
+        primary: true
+        required: true
+      creator:
+        primary: true
+        required: true
+      contributor:
+      rights_license:
+  magazine:
+    properties:
+      title:
+      description:
+        label: "Summary"
+        primary: true
+        required: true
+      creator:
+        primary: true
+        required: true
+      publisher:
+      date_published:
+      scale:
+      contributor:
+      rights_license:
+``` 
+
+# Classes section
+
+The classes section defines classes of rdf objects that are saved in Fedora but are not part of the PCDM (i.e. not Hyrax Works). These often correspond to entries in remote authority systems, and may contain local customizations.  
+
+An example classes section might look like: 
+
+```yaml
+
+classes:
+
+  Agent:
+    parent: "ActiveTripes::Resource"
+    rdf_label: "::RDF::Vocab::FOAF.Agent"
+    properties: 
+      local_label:
+        definition: "If set, this is a local label for this agent to be indexed and displayed instead of any label fetched from remote authority"
+        predicate: 'skos:altLabel'
+
+```
+
+# Namespaces section
+
+The namespaces section simply allows us to define namespaces that are not already defined in the RDF-vocab gem used by Hyrax. Most of the important ones are pre-defined, but sometimes we might need one that isn't. 
+
+An example namespaces section might be:
+```yaml
+namespaces:
+  edm: "http://www.europeana.eu/schemas/edm/"
+```
