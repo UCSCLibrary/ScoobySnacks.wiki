@@ -44,11 +44,8 @@ properties:
   second_property_name:
     predicate: DC:somethingelse  
     other_attribute1: false
-
 ```
-
-
-##Property Attributes
+## Property Attributes
 
 Property attributes behave different behaviors depending on the context in which they are used. Some attributes may be required and others optional, 
 
