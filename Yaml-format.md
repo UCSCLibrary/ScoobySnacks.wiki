@@ -1,4 +1,3 @@
-# Yaml Format
 
 The config files for rails applications tend to use Yaml format. The metadata schema files in ScoobySnacks all use the Yaml format as well.
 
