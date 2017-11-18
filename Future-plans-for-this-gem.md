@@ -1,29 +1,20 @@
-This wiki is intended for open discussion, idea sharing, and feedback about how all of this ought to work. 
-
-The goal is to specify everything about our metadata schema in configuration files that are relatively easy to interpret both by humans and computers, and then to read the application's metadata schema directly from those configuration files when the application launches.
-
-One of the primary use cases for this is to facilitate the creation and use of shared metadata schemas, with local customizations that can be maintained separate.
-This requires pinning down a **specification** for our metadata config files. I have written up some of my thoughts about this configuration in this wiki, and I am very interested in other people's ideas. By "specification," I mean the details of how to structure and format the metadata configuration file(s) that make up our schema, and how we expect the application to interpret those configuration files. This needs to be well documented and agreed upon for the shared schema to be useful. 
-
-
-
-## Development Plans
+# Plans for future development
 
 If we decide to invest more in this gem, three directions of development seem reasonable.
 
-### Hyrax 2
+## Hyrax 2
 
 The current gem is based on Hyrax 1. We should create a Hyrax 2 fork in anticipation of upgrading (ucsc plans to start trying out this upgrade relatively soon). This should not require major refactoring, but may require some attention and subtle adjustments. 
 
-### Dog Biscuits 
+## Dog Biscuits 
 
 Dog Biscuits is another Hyrax gem designed to get at a similar problem. I need to look more closely at what it does and does not do, but it seems to have some good features to facilitate the sharing of metadata that we should take advantage of. However, it still relies on generating biolerplate code to implement the schema. We really want our configuration file to directly control the current metadata schema that is loaded in the system, which is what this gem accomplishes. We should look into how we can merge the best aspects of both gems. 
 
-### Automatic documentation creation
+## Automatic documentation creation
 
 Several people have suggested that the same machine-readable configuration files that define the metadata schema should be used to auto-generate human-readable documentation about that schema (so that the documentation must always reflect the actual schema). I know of some systems for automatically generating documentation from code that has specially formatted comments, but have not used any extensively enough to have an opinion on how best to do this. Thoughts?
 
-### Work Types
+## Work Types
 
 Currently this code assumes that you have already defined the work types you need using the standard Hyrax work generator.
 
@@ -38,8 +29,4 @@ For example, instead of adding code to the "GenericWork" class defined in 'model
 This would be great for people starting from a brand new hyrax install, but that isn't most of us. We would need to make it relatively easy to refactor existing work type code (of arbitrary complexity) into this new format, or to make it possible to disable this feature easily.
 
 Thoughts welcome!
-
-
-
-
 
