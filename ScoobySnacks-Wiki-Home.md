@@ -1,8 +1,9 @@
 This wiki is intended for open discussion, idea sharing, and feedback about how all of this ought to work. 
 
-The goal is to specify everything about our metadata schema in configuration files that are relatively easy to interpret both by humans and computers, and then to read the application's metadata schema directly from those configuration files when the application launches.
+The purpose of this gem is to allow us to specify everything about our metadata schema in configuration files, so that no metadata information is hard coded into the application. The application will then read the  metadata schema directly from the configuration files into memory when the application launches.
 
-One of the primary use cases for this is to facilitate the creation and use of shared metadata schemas, with local customizations that can be maintained separate.
-This requires pinning down a **specification** for our metadata config files. I have written up some of my thoughts about this configuration in this wiki, and I am very interested in other people's ideas. By "specification," I mean the details of how to structure and format the metadata configuration file(s) that make up our schema, and how we expect the application to interpret those configuration files. This needs to be well documented and agreed upon for the shared schema to be useful. 
+Our goal is twofold. First, we want to make it easier to share metadata schemas between institutions. 
+Second, we want to separate the metadata schema from application development work so that developers can code and metadata librarians can make metadata decisions separately. 
 
+This requires agreeing on a standard for how to format our metadata schema in config files. I have written up some of my thoughts about this configuration in this wiki, and I am very interested in other people's ideas. 
 
