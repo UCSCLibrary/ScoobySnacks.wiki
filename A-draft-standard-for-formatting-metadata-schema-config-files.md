@@ -49,33 +49,33 @@ properties:
 
 Property attributes behave different behaviors depending on the context in which they are used. Some attributes may be required and others optional, 
 
-* predicate
-Required, unique
-* definition
-Required, unique
-* usage_note
-* usage_warning
-* label
-* range
-* vocabularies (not yet implemented)
+* **predicate**
+*Required*, *unique*
+* **definition**
+*Required*, *unique*
+* **usage_note**
+* **usage_warning**
+* **label**
+* **range**
+* **vocabularies** (not yet implemented)
 This would hold a list of controlled vocabularies to associate with the property.
-* input
+* **input**
 This can specify which view partial to use for the edit form. 
-* multiple
-(true/false) Whether multiple values are allowed for this property. Defaults to true.
-* facet
-(true/false) Whether this property should be indexed as a facet. Defaults to false.
-* required
-(true/false) Whether this property should be required.
-* primary
-(true/false) Whether this property is displayed on the short list of important properties on the edit form.
-* hidden
-(true/false) Whether this property is completely hidden from all display and indexing. Defaults to false.
-* work_title
-(true/false) Whether this property should be displayed as the primary title of the work. Defaults to false.
-* display_type
-(true/false) Whether this property should be displayed as the type of the work. Defaults to false.
-* display_groups
+* **multiple**
+*(true/false)* Whether multiple values are allowed for this property. Defaults to true.
+* **facet**
+*(true/false)* Whether this property should be indexed as a facet. Defaults to false.
+* **required**
+*(true/false)* Whether this property should be required.
+* **primary**
+*(true/false)* Whether this property is displayed on the short list of important properties on the edit form.
+* **hidden**
+*(true/false)* Whether this property is completely hidden from all display and indexing. Defaults to false.
+* **work_title**
+*(true/false)* Whether this property should be displayed as the primary title of the work. Defaults to false.
+* **display_type**
+*(true/false)* Whether this property should be displayed as the type of the work. Defaults to false.
+* **display_groups**
 This attribute may contain a list of arbitrary groups that this item may belong to for display reasons. Local installations may want to use these to customize views without hard-coding schema information into view files.
 
 ## Defaults
